@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>PKMN謎1025</title>
+<link rel="stylesheet" href="chat.css">
+</head>
+<body>
+
+<div class="chat-app">
+
+  <div class="chat-header">
+    <img src="icon.png" alt="">
+    <div>
+      <div class="chat-name">PKMN謎1025</div>
+      <div class="chat-handle">fanmade contents</div>
+    </div>
+  </div>
+
+  <div class="chat-thread" id="chatThread">
+    <div class="chat-time" id="chatTime"></div>
+  </div>
+
+  <div class="chat-footer" id="chatFooter"></div>
+
+</div>
+
+<script src="scenario.js"></script>
+<script src="chat-engine.js"></script>
+<script>
+  (function () {
+    /*var now = new Date();
+    document.getElementById('chatTime').textContent =
+      (now.getMonth() + 1) + '月' + now.getDate() + '日 ' +
+      String(now.getHours()).padStart(2, '0') + ':' +
+      String(now.getMinutes()).padStart(2, '0');*/
+
+    var engine = new ChatEngine({
+      mount:      '#chatThread',
+      footer:     '#chatFooter',
+      scenario:   window.__SCENARIO,
+      storageKey: 'chat-kit:free-demo'    // ← 進行を自動保存（リロードで続きから）
+    });
+
+    // 開発用: localhost / file:// でのみ engine をコンソールに公開
+    var h = location.hostname;
+    if (h === 'localhost' || h === '127.0.0.1' || h === '' || location.protocol === 'file:') {
+      window.engine = engine;
+      console.log('%c[chat-kit free] dev mode. engine.help() でAPI一覧。', 'color:#6cf');
+    }
+
+    setTimeout(function () { engine.start(); }, 600);
+  })();
+</script>
+
+</body>
+</html>
