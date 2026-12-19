@@ -57,6 +57,7 @@ window.__SCENARIO = {
       placeholder: '答えを入力してください',
       rules: [
         { match: ['ジラーチ'], next: 'c1' },
+        { match: ['しゅじんこう','シュジンコウ','主人公'], next: 'c16' },
         { match: ['ヒント'], next: 'h1' },
         { match: ['ポケモン'], next: 'p1' }
       ],
@@ -75,6 +76,7 @@ window.__SCENARIO = {
       placeholder: '答えを入力してください',
       rules: [
         { match: ['ジラーチ'], next: 'c1' },
+        { match: ['しゅじんこう','シュジンコウ','主人公'], next: 'c16' },
         { match: ['ヒント'], next: 'h1' },
         { match: ['ポケモン'], next: 'p1' }
       ],
@@ -87,6 +89,7 @@ window.__SCENARIO = {
       placeholder: '答えを入力してください',
       rules: [
         { match: ['ジラーチ'], next: 'c1' },
+        { match: ['しゅじんこう','シュジンコウ','主人公'], next: 'c16' },
         { match: ['ヒント'], next: 'h1' },
         { match: ['ポケモン'], next: 'p1' }
       ],
@@ -825,6 +828,7 @@ window.__SCENARIO = {
   clear: {
     from: [
       'すべての謎を解き明かした',
+      '初めからやり直した際、Q1で「シュジンコウ」と回答すると、ラストの質問パートにショートカットできます。いろいろポケモンたちのコメントを見たい方はお試しください',
     ],
     end:     true,
     trigger: 'PKMN謎1025 クリア！',
